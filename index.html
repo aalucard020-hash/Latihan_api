@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Belajar API</title>
+
+<style>
+:root{
+    --primary:#4f46e5;
+    --primary-dark:#4338ca;
+    --accent:#22c55e;
+    --text:#111827;
+    --muted:#6b7280;
+    --surface:#ffffff;
+    --border:#e5e7eb;
+}
+
+*{box-sizing:border-box;}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    margin:0;
+    min-height:100vh;
+    padding:32px 16px;
+    color:var(--text);
+    background:linear-gradient(135deg, #eef2ff 0%, #f8fafc 45%, #e0f2fe 100%);
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:rgba(255,255,255,0.95);
+    padding:28px;
+    border-radius:24px;
+    box-shadow:0 20px 50px rgba(15,23,42,0.12);
+    border:1px solid rgba(255,255,255,0.7);
+    backdrop-filter:blur(10px);
+}
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:999px;
+    background:linear-gradient(135deg, #dbeafe, #e0e7ff);
+    color:var(--primary-dark);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+}
+
+h2{
+    margin:0 0 8px;
+    font-weight:700;
+    font-size:28px;
+    color:#111827;
+}
+
+.hero p{
+    margin:0;
+    color:var(--muted);
+    font-size:15px;
+}
+
+button{
+    background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow:0 10px 20px rgba(79,70,229,0.25);
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 24px rgba(79,70,229,0.3);
+}
+
+.table-wrap{
+    overflow-x:auto;
+    border-radius:16px;
+    border:1px solid var(--border);
+    margin-top:18px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--surface);
+}
+
+thead th{
+    text-align:left;
+    padding:14px 16px;
+    background:#f8fafc;
+    color:#374151;
+    font-size:13px;
+    font-weight:700;
+    border-bottom:1px solid var(--border);
+}
+
+tbody td{
+    padding:14px 16px;
+    border-bottom:1px solid #f1f5f9;
+    color:#334155;
+}
+
+tbody tr{
+    transition:background 0.2s ease;
+}
+
+tbody tr:hover{
+    background:#f8fafc;
+}
+
+a{
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:600;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+.loading{
+    text-align:center;
+    margin-top:24px;
+    padding:20px;
+    color:var(--muted);
+    background:#f8fafc;
+    border:1px dashed var(--border);
+    border-radius:16px;
+}
+
+.fade-in{
+    animation:fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(6px);} 
+    to{opacity:1; transform:translateY(0);} 
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="hero">
+        <div>
+            <span class="badge">API Dashboard</span>
+            <h2>Data Pengguna</h2>
+            <p>Informasi pengguna ditampilkan dengan desain yang lebih modern dan nyaman dibaca.</p>
+        </div>
+        <button onclick="loadData()">Tampilkan Data</button>
+    </div>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+
+function loadData(){
+
+document.getElementById("hasil").innerHTML =
+'<p class="loading">⏳ Memuat data...</p>';
+
+fetch("https://jsonplaceholder.typicode.com/users")
+.then(response => response.json())
+.then(data => {
+
+let html = `
+<div class="table-wrap fade-in">
+<table>
+<thead>
+<tr>
+    <th>id</th>
+    <th>👤 Nama</th>
+    <th>📧 Email</th>
+    <th>🏠 Jalan</th>
+</tr>
+</thead>
+<tbody>
+`;
+
+data.forEach(item => {
+
+html += `
+<tr>
+<td>${item.id}</td>
+<td>${item.name}</td>
+<td>
+<a href="mailto:${item.email}">
+${item.email}
+</a>
+</td>
+<td>${item.address.street}</td>
+</tr>
+`;
+
+});
+
+html += `
+</tbody>
+</table>
+</div>
+`;
+
+document.getElementById("hasil").innerHTML = html;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
